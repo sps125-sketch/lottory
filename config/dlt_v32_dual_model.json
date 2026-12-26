@@ -1,0 +1,39 @@
+{
+  "schema": "dlt-v32-dual-model-config-v1",
+  "status": "parallel_forward_validation",
+  "window": 100,
+  "front_candidate_pool": 22,
+  "back_candidate_pool": 9,
+  "models": {
+    "V3.0": {
+      "role": "baseline",
+      "definition": "Borda(multi-window Z100/50/20)+Borda(decay half-life 20)+Borda(weighted co-occurrence PageRank)"
+    },
+    "V3.1": {
+      "role": "experimental",
+      "front_weights": {
+        "frequency_z100_percentile": 0.7,
+        "pagerank_percentile": 0.3
+      },
+      "back_weights": {
+        "frequency_z100_percentile": 0.7,
+        "decay_percentile": 0.2,
+        "pagerank_percentile": 0.1
+      }
+    }
+  },
+  "metrics": [
+    "front_top5_hits",
+    "front_top10_hits",
+    "back_top2_hits",
+    "back_top4_hits",
+    "front_pool22_hits",
+    "back_pool9_hits",
+    "all_7_in_pools"
+  ],
+  "minimum_forward_targets_before_decision": 100,
+  "prediction_policy": "append_only",
+  "settlement_policy": "separate_append_only_jsonl",
+  "tie_break": "smaller_number_first",
+  "caveat": "Lottery draws are random; historical statistics do not guarantee future results."
+}
