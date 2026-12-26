@@ -1,0 +1,26 @@
+name: DLT V3.2 regression tests
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "scripts/dlt_v32_dual_model.py"
+      - "tests/test_dlt_v32_dual_model.py"
+      - ".github/workflows/dlt-v32-tests.yml"
+  push:
+    branches: [dlt-v3.2-dual-model]
+    paths:
+      - "scripts/dlt_v32_dual_model.py"
+      - "tests/test_dlt_v32_dual_model.py"
+      - ".github/workflows/dlt-v32-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run V3.2 regression tests
+        run: python -m unittest discover -s tests -p "test_dlt_v32_dual_model.py" -v
