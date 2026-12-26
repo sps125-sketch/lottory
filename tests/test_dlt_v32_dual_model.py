@@ -11,7 +11,7 @@ class TestV32(unittest.TestCase):
  def test_read_draws_normalizes_unsorted_columns(self):
   with tempfile.TemporaryDirectory() as td:
    f=pathlib.Path(td)/"draws.csv"
-   f.write_text("lottery_type,period_id,front_1,front_2,front_3,front_4,front_5,back_1,back_2\\ndlt,2026001,10,2,9,1,35,12,3\\n",encoding="utf-8")
+   f.write_text("lottery_type,period_id,front_1,front_2,front_3,front_4,front_5,back_1,back_2\ndlt,2026001,10,2,9,1,35,12,3\n",encoding="utf-8")
    rows=m.read_draws(f)
    self.assertEqual(rows[0]["front"],[1,2,9,10,35])
    self.assertEqual(rows[0]["back"],[3,12])
