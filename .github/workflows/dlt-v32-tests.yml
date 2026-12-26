@@ -7,12 +7,14 @@ on:
       - "scripts/dlt_v32_dual_model.py"
       - "tests/test_dlt_v32_dual_model.py"
       - ".github/workflows/dlt-v32-tests.yml"
+      - "data/processed/dlt_draws.csv"
   push:
     branches: [dlt-v3.2-dual-model]
     paths:
       - "scripts/dlt_v32_dual_model.py"
       - "tests/test_dlt_v32_dual_model.py"
       - ".github/workflows/dlt-v32-tests.yml"
+      - "data/processed/dlt_draws.csv"
 
 jobs:
   unit-tests:
@@ -24,3 +26,10 @@ jobs:
           python-version: "3.11"
       - name: Run V3.2 regression tests
         run: python -m unittest discover -s tests -p "test_dlt_v32_dual_model.py" -v
+      - name: Run rolling historical backtest
+        run: python scripts/dlt_v32_dual_model.py backtest --start-period 2023000
+      - name: Smoke-test frozen prediction
+        run: |
+          mkdir -p /tmp/dlt-v32-check
+          python scripts/dlt_v32_dual_model.py predict --target-period 2099001 --predictions /tmp/dlt-v32-check/predictions.jsonl --settlements /tmp/dlt-v32-check/settlements.jsonl
+          python -c "import json; p=json.loads(open('/tmp/dlt-v32-check/predictions.jsonl', encoding='utf-8').readline()); assert p['status']=='FROZEN_UNSETTLED'; assert set(p['models'])=={'V3.0','V3.1'}; assert len(p['models']['V3.0']['front_rank'])==35; assert len(p['models']['V3.0']['back_rank'])==12; print('Freeze smoke test passed; cutoff=',p['cutoff_period'])"
