@@ -20,7 +20,7 @@ def read_draws(path):
             d={"period":int(r["period_id"]),"front":[int(r[f"front_{i}"]) for i in range(1,6)],"back":[int(r[f"back_{i}"]) for i in range(1,3)]}
             if len(set(d["front"]))!=5 or any(x<1 or x>35 for x in d["front"]): raise ValueError(f"Invalid front numbers: {d}")
             if len(set(d["back"]))!=2 or any(x<1 or x>12 for x in d["back"]): raise ValueError(f"Invalid back numbers: {d}")
-            # Historical source CSV may have valid unsorted columns; normalize in memory.\n            d["front"].sort()\n            d["back"].sort()
+            d["front"]=sorted(d["front"]); d["back"]=sorted(d["back"])  # normalize valid combinations in memory
             rows.append(d)
     rows.sort(key=lambda x:x["period"])
     ids=[x["period"] for x in rows]
