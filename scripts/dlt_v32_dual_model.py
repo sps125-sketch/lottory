@@ -20,7 +20,7 @@ def read_draws(path):
             d={"period":int(r["period_id"]),"front":[int(r[f"front_{i}"]) for i in range(1,6)],"back":[int(r[f"back_{i}"]) for i in range(1,3)]}
             if len(set(d["front"]))!=5 or any(x<1 or x>35 for x in d["front"]): raise ValueError(f"Invalid front numbers: {d}")
             if len(set(d["back"]))!=2 or any(x<1 or x>12 for x in d["back"]): raise ValueError(f"Invalid back numbers: {d}")
-            if d["front"]!=sorted(d["front"]) or d["back"]!=sorted(d["back"]): raise ValueError(f"Numbers must be ascending: {d}")
+            # Historical source CSV contains a few valid draws with unsorted columns; order is irrelevant to a lottery combination. Normalize in memory after range/uniqueness validation.\n            d["front"].sort(); d["back"].sort()
             rows.append(d)
     rows.sort(key=lambda x:x["period"])
     ids=[x["period"] for x in rows]
