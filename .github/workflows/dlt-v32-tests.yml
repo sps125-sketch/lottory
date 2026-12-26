@@ -33,3 +33,11 @@ jobs:
           mkdir -p /tmp/dlt-v32-check
           python scripts/dlt_v32_dual_model.py predict --target-period 2099001 --predictions /tmp/dlt-v32-check/predictions.jsonl --settlements /tmp/dlt-v32-check/settlements.jsonl
           python -c "import json; p=json.loads(open('/tmp/dlt-v32-check/predictions.jsonl', encoding='utf-8').readline()); assert p['status']=='FROZEN_UNSETTLED'; assert set(p['models'])=={'V3.0','V3.1'}; assert len(p['models']['V3.0']['front_rank'])==35; assert len(p['models']['V3.0']['back_rank'])==12; print('Freeze smoke test passed; cutoff=',p['cutoff_period'])"
+      - name: Verify duplicate freeze is rejected
+        run: |
+          if python scripts/dlt_v32_dual_model.py predict --target-period 2099001 --predictions /tmp/dlt-v32-check/predictions.jsonl --settlements /tmp/dlt-v32-check/settlements.jsonl; then
+            echo "Duplicate target was incorrectly accepted"
+            exit 1
+          else
+            echo "Duplicate freeze correctly rejected"
+          fi
