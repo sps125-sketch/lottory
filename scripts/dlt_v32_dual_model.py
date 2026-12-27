@@ -100,7 +100,7 @@ def settle(a):
         if t in done or t not in draws: continue
         d=draws[t]; out={"schema":"dlt-v32-settlement-v1","settled_at":now(),"target_period":t,"cutoff_period":p["cutoff_period"],"actual_front":d["front"],"actual_back":d["back"],"models":{}}
         for m,x in p["models"].items():
-            out["models"][m]={"front_top5_hits":len(set(d["front"])&set(x["front_top5"])),"front_top10_hits":len(set(d["front"])&set(x["front_top10"])),"back_top2_hits":len(set(d["back"])&set(x["back"])),"back_top4_hits":len(set(d["back"])&set(x["back_top4"])),"front_pool22_hits":len(set(d["front"])&set(x["front_pool22"])),"back_pool9_hits":len(set(d["back"])&set(x["back_pool9"])),"all_7_in_pools":set(d["front"]).issubset(x["front_pool22"]) and set(d["back"]).issubset(x["back_pool9"])}
+            out["models"][m]={"front_top5_hits":len(set(d["front"])&set(x["front_top5"])),"front_top10_hits":len(set(d["front"])&set(x["front_top10"])),"back_top2_hits":len(set(d["back"])&set(x["back_top2"])),"back_top4_hits":len(set(d["back"])&set(x["back_top4"])),"front_pool22_hits":len(set(d["front"])&set(x["front_pool22"])),"back_pool9_hits":len(set(d["back"])&set(x["back_pool9"])),"all_7_in_pools":set(d["front"]).issubset(x["front_pool22"]) and set(d["back"]).issubset(x["back_pool9"])}
         out["prediction_sha256"]=hashlib.sha256(json.dumps(p,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
         append_jsonl(a.settlements,out); print(json.dumps(out,ensure_ascii=False)); added+=1
     print(f"New settlements: {added}")
